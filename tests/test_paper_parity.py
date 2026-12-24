@@ -367,11 +367,9 @@ def compare(plugin: dict, paper: dict, *, tolerance: float = 1e-9) -> dict[str, 
             differences[key] = f"plugin {plugin[key]!r} vs paper {paper[key]!r}"
     mine, theirs = plugin.get("account"), paper.get("account")
     if mine is not None and theirs is not None:
-        for field in _ACCOUNT_FIELDS:
-            if abs(mine[field] - theirs[field]) > 1e-6:
-                differences[f"account.{field}"] = (
-                    f"plugin {mine[field]!r} vs paper {theirs[field]!r}"
-                )
+        for name in _ACCOUNT_FIELDS:
+            if abs(mine[name] - theirs[name]) > 1e-6:
+                differences[f"account.{name}"] = f"plugin {mine[name]!r} vs paper {theirs[name]!r}"
     return differences
 
 
