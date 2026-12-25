@@ -39,6 +39,10 @@ weight either way.
 - **Agents never commit.** No commits, pushes, tags, rebases, merges, or
   history rewrites. Prepare changes, run verification, suggest a commit
   message, stop. All git actions belong to a human.
+- **The public page stays current.** Every release updates the README status
+  and release table, `SECURITY.md`, the release guide, and the GitHub About
+  text and topics, keeping their existing structure and tone. The checklist is
+  in [agents_docs/release_process.md](agents_docs/release_process.md#public-page).
 - **When a guard test fails, fix the cause — never the guard.**
 
 ## Setup
@@ -130,6 +134,6 @@ Full workflow: [agents_docs/agent_workflow.md](agents_docs/agent_workflow.md).
 | Adapter internals, fills, event flow | [agents_docs/architecture.md](agents_docs/architecture.md) |
 | Test failure or unexpected behaviour | [agents_docs/troubleshooting.md](agents_docs/troubleshooting.md) |
 | Writing or changing tests | [agents_docs/testing.md](agents_docs/testing.md) |
-| Cutting a release | [agents_docs/release_process.md](agents_docs/release_process.md) |
+| Cutting a release, or editing the README or GitHub page | [agents_docs/release_process.md](agents_docs/release_process.md) |
 | What a user actually observes | [docs/execution-model.md](docs/execution-model.md), [docs/results.md](docs/results.md) |
 | Everything else | [agents_docs/README.md](agents_docs/README.md) |

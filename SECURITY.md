@@ -4,8 +4,10 @@
 
 | Version | Supported |
 |---|---|
-| 0.9.x | yes |
-| < 0.9 | no |
+| 0.12.x | yes |
+| < 0.12 | no |
+
+Fixes land on the latest 0.12.x release. There are no backports.
 
 ## Reporting a vulnerability
 
@@ -37,8 +39,8 @@ categories. What matters here is different:
 
 ## What is not in scope
 
-- Inaccurate backtest results. Execution modelling is fees-only by design and
-  documented as such in the README; optimistic results are a known limitation,
-  not a vulnerability.
+- Inaccurate backtest results. The execution model and its limits are documented
+  in [docs/execution-model.md](docs/execution-model.md); optimistic results are a
+  known limitation, not a vulnerability.
 - Vulnerabilities in Backtrader itself. Report those upstream, though telling
   us as well is appreciated if this package's use of it is affected.

@@ -32,7 +32,7 @@ Run the complete gate against the actual source/artifact under test. A source
 override is useful development evidence, never an installed-wheel release proof.
 
 Adapter 0.12.6 requires published engine 0.12.7 or later in the 0.12 series.
-Normal and release CI verify exact 0.12.7 and 0.12.8 engine wheels with the built
+Normal and release CI verify exact 0.12.7, 0.12.8 and 0.12.13 engine wheels with the built
 adapter on Python 3.11/3.13. Run `scripts/verify_pair.py` on those exact wheels;
 passing source tests alone do not establish installed-pair acceptance or adapter
 publication. Never patch installed dependencies.

@@ -59,7 +59,7 @@ If a guard fails, fix the cause — do not adjust the guard.
 | `tests/test_package_metadata.py` | No source file imports application code; the installed MIT engine imports no Backtrader; no `koval` package is published from this distribution; the engine dependency stays a range. |
 | `tests/test_public_surface.py` | Maintainer-private paths are never tracked by git. |
 | `tests/test_public_language.py` | No private planning references in the published tree. |
-| `tests/test_release_workflow.py` | The release pipeline gates on lint, tests, and a changelog entry before publishing. |
+| `tests/test_release_workflow.py` | The release pipeline gates on lint, tests, and a changelog entry before publishing. The README status table and `SECURITY.md` match the packaged version. |
 | `tests/test_docs.py` | Every link and section anchor in the README and `docs/` resolves, every page is reachable from the index, and the module line counts in `docs/architecture.md` match `src/`. |
 | `tests/test_examples.py` | The README quickstart, `examples/run_backtest.py`, and the `docs/` walkthroughs are executed, and each walkthrough's printed output is compared against the figure the page claims for it. |
 

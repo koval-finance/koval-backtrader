@@ -3,6 +3,20 @@
 Dated failure memory. Newest first. Add an entry when a failure costs more
 than a few minutes to understand — the next reader is usually you.
 
+## 2026-12-26 — engine 0.12.13 records a Grid refusal instead of raising
+
+**Symptom:** with engine 0.12.13 only
+`test_grid_never_silently_resizes_for_insufficient_activation_cash` fails, with
+`DID NOT RAISE ValueError`. Engines 0.12.7, 0.12.8 and 0.12.12 pass.
+**Cause:** the engine changed the contract on purpose. A Grid start that cannot
+be followed is now a recorded refusal in paper and in backtests. The pair matrix
+stopped at 0.12.8, so only the normal suite, which installs the newest engine,
+would have met it.
+**Fix:** the test selects the contract by engine version and checks each one
+exactly: the error before 0.12.13, and from 0.12.13 the reason
+`grid_insufficient_cash` with no orders, fills or lots and untouched cash. The
+matrix now includes 0.12.13. Adapter source did not change.
+
 ## 2026-10-29 — native Spot CI uses an engine without its public contracts
 
 **Symptom:** all main CI jobs fail while collecting `test_spot_multi_order.py`:

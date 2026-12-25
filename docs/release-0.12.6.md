@@ -1,8 +1,8 @@
-# Release 0.12.6 preparation and adoption
+# Release 0.12.6
 
-Prepared 2026-12-25. This is a local release candidate until the owner commits,
-pushes and tags the reviewed tree and the release workflow publishes it.
-The package version is `0.12.6`; the Git tag must be `v0.12.6`.
+Published 2026-12-25 on [PyPI](https://pypi.org/project/koval-backtrader/0.12.6/)
+and [GitHub](https://github.com/koval-finance/koval-backtrader/releases/tag/v0.12.6).
+The validation and publication sections below record how the release was prepared.
 
 ## Contents and compatibility
 

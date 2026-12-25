@@ -25,6 +25,8 @@ exist.
 | The sdist contains the whole public test suite | [`tests/test_sdist_contents.py`](../tests/test_sdist_contents.py) |
 | Maintainer-local planning files never enter the sdist | [`tests/test_sdist_contents.py`](../tests/test_sdist_contents.py) |
 | The release pipeline gates on lint, tests, and the changelog | [`tests/test_release_workflow.py`](../tests/test_release_workflow.py) |
+| The README status, recent releases and `SECURITY.md` series match the packaged version | [`tests/test_release_workflow.py`](../tests/test_release_workflow.py) |
+| The README uses absolute links only, because PyPI renders it too | [`tests/test_docs.py`](../tests/test_docs.py) |
 | Fills, costs and account state agree with the MIT paper broker | [`tests/test_paper_parity.py`](../tests/test_paper_parity.py) |
 | Every divergence from paper carries a declared reason code, and a stale exemption fails | [`tests/test_paper_parity.py`](../tests/test_paper_parity.py) |
 | Every shipped engine parity fixture is reproduced in full, none skipped | [`tests/test_parity_fixtures.py`](../tests/test_parity_fixtures.py) |
@@ -118,6 +120,12 @@ LiveEngine replay and Backtrader execution.
 
 Source distribution identity is pinned by `tests/test_dist_artifacts.py` and
 `scripts/check_dist.py`. A version is not enough if local package bytes differ.
+
+## The public page
+
+The GitHub About section and the README's wording have no test: checking them
+against [release_process.md](release_process.md#public-page) at every release is
+the reviewer's job.
 
 ## Update this file when
 

@@ -58,20 +58,20 @@ koval backtest koval-examples/graphs/ema_cross_trend.json \
 ```
 
 ```
-avg_loss                 -111.30727867988314
-avg_win                  204.6464062326714
-final_capital            10969.32757778207
+avg_loss                 -111.68355973795231
+avg_win                  206.03777801263243
+final_capital            11184.238643685978
 initial_capital          10000.0
 loss_count               6
-max_drawdown             2.8042923980132675
-profit_factor            2.451428857241573
-total_pnl                969.3275777820709
-total_trades             14
-win_count                8
-win_rate                 57.14285714285714
+max_drawdown             1.8441447470238548
+profit_factor            2.767253011491583
+total_pnl                1184.2386436859779
+total_trades             15
+win_count                9
+win_rate                 60.0
 ```
 
-Fourteen trades, eight of them winners, ending about 9.7% up on 1200 hourly
+Fifteen trades, nine of them winners, ending about 11.8% up on 1200 hourly
 candles. The data is synthetic and the prices never happened — it exists so
 the quickstart is reproducible, not so the result means something.
 
@@ -111,7 +111,7 @@ That is [`examples/run_backtest.py`](../examples/run_backtest.py), which the
 test suite executes on every run so it cannot rot.
 
 You will notice the Python result differs slightly from the CLI's:
-`11030.94` against `10969.33`. Neither is wrong. `koval backtest` always
+`11251.56` against `11184.24`. Neither is wrong. `koval backtest` always
 passes an execution config, so fees are charged; a bare `EngineRunSpec` has
 no `execution_config` and runs fee-free. To match the CLI:
 
@@ -133,10 +133,10 @@ result = load_backtest_engine().run(spec, on_event=print)
 ```
 
 ```
-{'event_type': 'FILTER_PASSED',    'bar_index': 255, 'timestamp_ms': 1700907200000, 'payload': {...}}
-{'event_type': 'SIGNAL_DETECTED',  'bar_index': 255, 'timestamp_ms': 1700907200000, 'payload': {...}}
-{'event_type': 'ORDER_PLACED',     'bar_index': 255, 'timestamp_ms': 1700907200000, 'payload': {...}}
-{'event_type': 'ORDER_FILLED',     'bar_index': 256, 'timestamp_ms': 1700910800000, 'payload': {...}}
+{'event_type': 'FILTER_PASSED',    'bar_index': 255, 'timestamp_ms': 1700910800000, 'payload': {...}}
+{'event_type': 'SIGNAL_DETECTED',  'bar_index': 255, 'timestamp_ms': 1700910800000, 'payload': {...}}
+{'event_type': 'ORDER_PLACED',     'bar_index': 255, 'timestamp_ms': 1700910800000, 'payload': {...}}
+{'event_type': 'ORDER_FILLED',     'bar_index': 256, 'timestamp_ms': 1700914400000, 'payload': {...}}
 ```
 
 This is the first tool to reach for when a strategy does nothing: the events

@@ -166,8 +166,8 @@ editable/sibling package imports. The manifest records wheel hashes, versions,
 Python/platform, dependencies, verifier/test source identity and gate outcome.
 Retain its logs and artifacts in durable storage outside a disposable cache.
 
-For adapter 0.12.6, CI tests engines 0.12.7 and 0.12.8 with the built plugin on
-Python 3.11 and 3.13. Both engine wheels are published on PyPI.
+CI tests engines 0.12.7, 0.12.8 and 0.12.13 with the built plugin on Python 3.11
+and 3.13. All three engine wheels are published on PyPI.
 Local candidate validation and hosted CI are separate evidence.
 
 The permitted dependency range is `>=0.12.7,<0.13.0`. Older engine versions do

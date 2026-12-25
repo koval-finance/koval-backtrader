@@ -93,12 +93,42 @@ def test_release_docs_match_the_project_version():
     assert f"**Status:** {minor_series}.x." in readme
 
 
+def test_readme_status_describes_the_current_release():
+    """The status table is what a visitor reads first, so a release must move it."""
+    version = _project_version()
+    changelog = CHANGELOG.read_text(encoding="utf-8")
+    released = re.search(
+        rf"^## \[{re.escape(version)}\] - (\d{{4}}-\d{{2}}-\d{{2}})$", changelog, re.MULTILINE
+    )
+    assert released
+    dependencies = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+        "dependencies"
+    ]
+    engine = next(dep for dep in dependencies if dep.startswith("koval-engine"))
+    readme = README.read_text(encoding="utf-8")
+    releases = "https://github.com/koval-finance/koval-backtrader/releases/tag"
+
+    assert f"| Latest release | [{version}]({releases}/v{version}), {released.group(1)} |" in readme
+    assert f"| Engine | `{engine}` |" in readme
+    recent = re.findall(r"^\| \[(\d+\.\d+\.\d+)\]\(", readme, re.MULTILINE)
+    published = re.findall(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.MULTILINE)
+    assert recent == published[:5], "README must list the five latest releases, newest first"
+
+
+def test_security_policy_supports_the_current_series():
+    series = _project_version().rsplit(".", 1)[0]
+    policy = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+
+    assert f"| {series}.x | yes |" in policy
+    assert f"| < {series} | no |" in policy
+
+
 @pytest.mark.parametrize("path", [CI_WORKFLOW, WORKFLOW])
 def test_installed_pair_covers_the_published_floor_and_latest_engine(path):
     workflow = yaml.safe_load(path.read_text(encoding="utf-8"))
     versions = workflow["jobs"]["installed-pair"]["strategy"]["matrix"]["engine-version"]
 
-    assert versions == ["0.12.7", "0.12.8"]
+    assert versions == ["0.12.7", "0.12.8", "0.12.13"]
     steps = workflow["jobs"]["installed-pair"]["steps"]
     assert any("scripts/verify_pair.py" in step.get("run", "") for step in steps)
 

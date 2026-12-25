@@ -9,7 +9,7 @@ and one fill-based shared target. Scheduled DCA is unsupported.
 
 Adapter 0.12.6 requires `koval-engine>=0.12.7,<0.13.0`, using the published
 `koval.engine.spot_multi_order` contract. Normal and release CI verify the exact
-engine 0.12.7 and 0.12.8 wheels with the built adapter. Missing APIs fail closed.
+engine 0.12.7, 0.12.8 and 0.12.13 wheels with the built adapter. Missing APIs fail closed.
 Local candidate acceptance is recorded in
 [execution-validation.md](execution-validation.md#published-engine-compatibility);
 it does not establish adapter publication or application adoption. Adapter
@@ -126,6 +126,12 @@ performance metrics unavailable, and blocks new buys until reconciled. Current
 instrument snapshots in historical mode are labeled approximations. No queue,
 latency or historical filter evidence is fabricated.
 
+A Grid start can be impossible: the price is outside the range, no bid is free,
+or the cash does not cover every slot. Slots are never resized to fit. Before
+engine 0.12.13 the run ends with an error. From 0.12.13 the phase stays `idle`,
+no order is created, and `basket.refusal_reason` is `grid_outside_range`,
+`grid_no_free_bid` or `grid_insufficient_cash`. The next start signal tries again.
+
 ## Results, journal and recovery
 
 `metrics.spot_execution_v1` transports `koval_spot_execution_report_v1` additively:
@@ -167,9 +173,10 @@ independent runs have no shared controller/account state.
 
 ## Acceptance and limits
 
-All 16 checksummed `koval.examples.spot_multi_order_fixtures()` are exercised
-through `load_backtest_engine()` against their independent expectations at every
-observation. All 11 candle cases additionally compare full paper reports, including
+Every checksummed case in `koval.examples.spot_multi_order_fixtures()` is exercised
+through `load_backtest_engine()` against its independent expectations at every
+observation: 20 cases with engine 0.12.13, 16 with earlier ones. Every candle
+case (12 and 11) also compares full paper reports, including
 end-of-data handling. The only full-report difference is the explicit historical
 versus paper binding mode. Prices, quantities, identities and reserves are exact;
 cash/cost/equity differences must be strictly below 1e-18 through the engine's

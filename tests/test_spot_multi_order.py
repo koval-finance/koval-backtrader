@@ -2,6 +2,8 @@
 """Independent public fixture expectations through the normal plugin loader."""
 
 from copy import deepcopy
+from decimal import Decimal
+from importlib import metadata
 
 import numpy as np
 import pytest
@@ -16,6 +18,7 @@ from koval.engine.spot_multi_order import (
     run_spot_fixture,
 )
 from koval.examples import spot_multi_order_fixtures
+from packaging.version import Version
 
 
 def spec_for(case, observations=None, *, finish=False):
@@ -316,8 +319,6 @@ def test_candle_gaps_are_refused_before_any_execution():
 
 
 def test_dust_is_reported_as_inventory_after_terminal_flatten():
-    from decimal import Decimal
-
     from koval.engine.spot_multi_order import SpotInstrumentEvidenceV1, spot_content_hash
 
     case = case_named("base_asset_fee_dca")
@@ -391,8 +392,6 @@ def test_hand_calculated_costs_tick_rounding_and_distinct_maker_taker_fees():
 
 
 def test_fractional_participation_is_shared_across_all_orders_and_both_sides():
-    from decimal import Decimal
-
     case = case_named("grid_control")
     case["policy"]["maximum_volume_participation"] = "0.25"
     rebind(case)
@@ -484,8 +483,20 @@ def test_grid_never_silently_resizes_for_insufficient_activation_cash():
     case = case_named("grid_control")
     case["graph"]["blocks"][-1]["params"]["quantity_per_slot"] = "20"
     rebind(case)
-    with pytest.raises(ValueError, match="budget|cash|allocation"):
-        load_backtest_engine().run(spec_for(case))
+    if Version(metadata.version("koval-engine")) < Version("0.12.13"):
+        with pytest.raises(ValueError, match="budget|cash|allocation"):
+            load_backtest_engine().run(spec_for(case))
+        return
+
+    # Engine 0.12.13 records the refusal and waits for the next start signal.
+    result = load_backtest_engine().run(spec_for(case))
+    report = result.metrics["spot_execution_v1"]
+    assert report["phase"] == "idle"
+    assert report["basket"]["refusal_reason"] == "grid_insufficient_cash"
+    assert report["basket"]["slots"] == {}
+    assert not report["orders"] and not report["fills"] and not report["lots"]
+    assert Decimal(report["free_quote"]) == Decimal(case["binding"]["initial_quote_cash"])
+    assert result.metrics["final_capital"] == result.metrics["initial_capital"]
 
 
 def test_current_instrument_snapshot_is_reported_as_historical_approximation():

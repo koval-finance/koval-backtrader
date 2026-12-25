@@ -30,16 +30,16 @@ below omit the newly added execution metadata for readability.
 ```json
 {
   "initial_capital": 10000.0,
-  "final_capital": 10969.32757778207,
-  "total_pnl": 969.3275777820709,
-  "total_trades": 14,
-  "win_rate": 57.14285714285714,
-  "profit_factor": 2.451428857241573,
-  "win_count": 8,
+  "final_capital": 11184.238643685978,
+  "total_pnl": 1184.2386436859779,
+  "total_trades": 15,
+  "win_rate": 60.0,
+  "profit_factor": 2.767253011491583,
+  "win_count": 9,
   "loss_count": 6,
-  "avg_win": 204.6464062326714,
-  "avg_loss": -111.30727867988314,
-  "max_drawdown": 2.8042923980132675
+  "avg_win": 206.03777801263243,
+  "avg_loss": -111.68355973795231,
+  "max_drawdown": 1.8441447470238548
 }
 ```
 
@@ -196,8 +196,8 @@ One dictionary per closed trade, in the order they closed.
   "exit_reason": "Take Profit",
   "sl_calculation": null,
   "tp_calculation": null,
-  "why_entry": [],
-  "indicators_at_entry": {}
+  "why_entry": ["fact.ema_cross (sig): ...", "policy.ema_trend (trend): close > ema"],
+  "indicators_at_entry": {"trend": {"period": 200, "ema": 117.14180945055708, "...": "..."}}
 }
 ```
 
@@ -356,7 +356,7 @@ One point per bar of the lowest timeframe, including bars with no position:
 ```json
 [
   {"timestamp": "2023-11-14T22:13:20", "equity": 10000.0},
-  {"timestamp": "2024-01-03T21:13:20", "equity": 10969.32757778207}
+  {"timestamp": "2024-01-03T21:13:20", "equity": 11184.238643685978}
 ]
 ```
 
@@ -384,7 +384,7 @@ run is auditable rather than a number that appeared from nowhere. Each call
 receives a plain dict:
 
 ```python
-{"event_type": "SIGNAL_DETECTED", "bar_index": 255, "timestamp_ms": 1700907200000, "payload": {...}}
+{"event_type": "SIGNAL_DETECTED", "bar_index": 255, "timestamp_ms": 1700910800000, "payload": {...}}
 ```
 
 `bar_index` is 1-based and counts bars processed on the primary feed.
@@ -403,7 +403,7 @@ receives a plain dict:
 | `DRAWDOWN_LIMIT_HIT` | `max_drawdown` breached after a close | `drawdown_pct`, `limit` |
 | `SESSION_END` | Last bar | `total_trades`, `final_value` |
 
-The sample run emits exactly 14 of each event from `FILTER_PASSED` through
+The sample run emits exactly 15 of each event from `FILTER_PASSED` through
 `TRADE_CLOSED`, plus one `SESSION_START` and one `SESSION_END`.
 
 The two `FILTER_*` events report `DeclarativeStrategy.filters()`, nothing

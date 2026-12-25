@@ -11,12 +11,18 @@ compared against the figure printed beside it.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shlex
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
+from koval.cli.data import load_csv_candles
+from koval.engine.backtest_engine import EngineRunSpec, load_backtest_engine
+from koval.examples import example_path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -122,6 +128,32 @@ def _shell_block_with_output(page: str, marker: str) -> tuple[str, str]:
 
     assert match, f"expected a shell block in {page} containing {marker!r}, followed by its output"
     return match.group("command"), match.group("output")
+
+
+def _documented_sample_metrics(page: str) -> dict[str, float]:
+    if page == "results.md":
+        text = (DOCS / page).read_text(encoding="utf-8")
+        block = next(b for b in re.findall(r"```json\n(.*?)```", text, re.S) if "win_rate" in b)
+        return json.loads(block)
+    _, output = _shell_block_with_output(page, "ema_cross_trend.json")
+    return {name: float(value) for name, value in (line.split() for line in output.splitlines())}
+
+
+@pytest.mark.parametrize("page", ["../README.md", "getting-started.md", "results.md"])
+def test_the_documented_quickstart_numbers_are_current(page):
+    """Running the command proves it works, not that the figures below it are true."""
+    graph = json.loads(example_path("graphs", "ema_cross_trend.json").read_text(encoding="utf-8"))
+    spec = EngineRunSpec(
+        graph=graph["graph"],
+        feeds={"1h": load_csv_candles(example_path("data", "sample-1h.csv"))},
+        initial_capital=10_000.0,
+        execution_config={"exchange": "binance", "exchange_type": "future"},
+    )
+    metrics = load_backtest_engine().run(spec).metrics
+    documented = _documented_sample_metrics(page)
+
+    assert len(documented) == 11
+    assert {name: metrics[name] for name in documented} == pytest.approx(documented)
 
 
 def test_the_custom_engine_walkthrough_runs_and_prints_its_documented_metrics(tmp_path):

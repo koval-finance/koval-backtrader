@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Compatibility
+
+- Verify the installed engine 0.12.13 pair in normal and release CI, next to
+  0.12.7 and 0.12.8. From that engine, a Spot Grid start that cannot be followed
+  is a recorded refusal in the result instead of an error. Adapter behavior is
+  unchanged.
+
 ## [0.12.6] - 2026-12-25
 
 ### Fixed

@@ -57,7 +57,7 @@ def test_backtrader_is_a_declared_runtime_dependency():
     assert any(dep.startswith("backtrader") for dep in dependencies)
 
 
-@pytest.mark.parametrize("version", ["0.12.7", "0.12.8"])
+@pytest.mark.parametrize("version", ["0.12.7", "0.12.8", "0.12.13"])
 def test_engine_dependency_accepts_published_spot_and_numeric_contracts(version):
     from packaging.requirements import Requirement
 

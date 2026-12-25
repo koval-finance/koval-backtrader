@@ -35,9 +35,9 @@ workflow, sdist contents, version.
 ## No markers
 
 Native Spot acceptance is documented in [spot_multi_order.md](spot_multi_order.md).
-`test_spot_multi_order.py` consumes all 16 independent engine fixtures and compares
-all 11 candle reports with paper, through the normal plugin loader.
-Adapter 0.12.6 tests the published engines 0.12.7 (the floor) and 0.12.8 as exact
+`test_spot_multi_order.py` consumes every independent engine fixture and compares
+every candle report with paper, through the normal plugin loader.
+CI tests the published engines 0.12.7 (the floor), 0.12.8 and 0.12.13 as exact
 installed wheel pairs; the normal suite installs the newest engine in the range. `test_engine_compatibility.py` executes the public level
 graph and its volume-veto variant with independent fill/fee/cash assertions.
 The runtime-boundary test reads its named fixture: other JSON schemas in the

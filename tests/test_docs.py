@@ -57,6 +57,16 @@ def test_every_readme_link_into_this_repository_resolves():
     assert broken == [], "README links to files that do not exist:\n" + "\n".join(broken)
 
 
+def test_the_readme_uses_absolute_links_only():
+    """PyPI renders the README without the repository around it."""
+    relative = [
+        link
+        for link in _LINK.findall((ROOT / "README.md").read_text(encoding="utf-8"))
+        if not link.startswith(("https://", "#", "mailto:"))
+    ]
+    assert relative == [], f"README links that break on PyPI: {relative}"
+
+
 def test_every_section_link_points_at_a_real_heading():
     """A renamed heading breaks every deep link into it, silently."""
     broken = []
