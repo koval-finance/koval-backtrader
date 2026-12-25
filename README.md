@@ -31,6 +31,11 @@ replacement after partial execution, enforces native Spot protocol 2, and fixes
 build metadata compatibility and API documentation. See the
 [0.12.5 release guide](docs/release-0.12.5.md) for validation and adoption.
 
+Version 0.12.6 checks each part of a split entry against the bracket at its own
+fill price instead of the average, so a trailing stop no longer sells before its
+price is reached. See the [0.12.6 release guide](docs/release-0.12.6.md) for the
+affected runs, validation and adoption.
+
 Execution costs are an explicit, versioned model rather than a hidden default.
 What it does and does not simulate is stated in full in the
 [execution model](https://github.com/koval-finance/koval-backtrader/blob/main/docs/execution-model.md),
@@ -49,7 +54,7 @@ with protection. Separate exit evidence and unfinished terminal intent survive
 export. Only explicit `take_profit_mode="disabled"` suppresses the target;
 missing/default bracket and old null targets retain their previous fallback.
 
-Adapter 0.12.5 requires engine 0.12.7 or later in the 0.12 series. A graph
+Adapter 0.12.6 requires engine 0.12.7 or later in the 0.12 series. A graph
 requiring either capability fails before simulation resources are created when
 the execution profile cannot support it. Paper and live hosts do not support
 these features. See the [execution model](docs/execution-model.md)

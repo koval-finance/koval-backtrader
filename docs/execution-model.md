@@ -252,13 +252,15 @@ before an outstanding entry remainder. A protective fill cancels that remainder.
 
 ## Entry timing
 
-V1 signals on N, fills on N+1, protects from N+2. V2 can open and close on
-N+1. An entry already beyond its requested bracket is contained at the matched
-market reference. For an ordinary entry-bar stop touch, a pre-entry opening
-gap is not reused as the stop fill. Likewise, a limit entry reached inside the
-candle cannot use an earlier favorable open for its target: the target reference
-is the touched target level. Existing stops retain gap-through behavior.
-This rule does not recover the unknown intrabar tick path from OHLC.
+V1 signals on N, fills on N+1, protects from N+2. V2 can open and close on N+1.
+An entry already beyond its requested bracket is contained at the matched
+market reference. When an entry is filled in parts, each part is judged by its
+own fill price and the current bracket, never by the average entry price. For
+an ordinary entry-bar stop touch, a pre-entry opening gap is not reused as the
+stop fill. Likewise, a limit entry reached inside the candle cannot use an
+earlier favorable open for its target: the target reference is the touched
+target level. Existing stops retain gap-through behavior. This rule does not
+recover the unknown intrabar tick path from OHLC.
 
 ### Where this differs from the paper broker
 

@@ -674,7 +674,8 @@ class RealisticBroker(ExecutionCostBroker):
             order.addinfo(koval_protection_placed=True)
             # A gap may already have crossed the entire requested bracket.
             # Contain at the available market reference, not a stale trigger.
-            fill = order.executed.price
+            # order.executed.price averages every part; only this part can gap.
+            fill = self.execution_fills[-1]["fill_price"]
             is_long = order.isbuy()
             stop = owner._stop_order.price
             target = None if owner._tp_order is None else owner._tp_order.price

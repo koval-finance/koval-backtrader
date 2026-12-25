@@ -1,5 +1,42 @@
 # Execution validation and release review
 
+## Patch 0.12.6 candidate
+
+Prepared 2026-12-25. An entry filled in parts was compared with its bracket at
+the average entry price instead of the price of the latest part. The
+[release guide](release-0.12.6.md) describes the behavior and affected runs.
+
+Four regression cases were observed failing on the 0.12.5 source: a trailing
+stop above the average entry, with expected fills taken from live paper; a part
+below a moved target that the average exceeds; and later parts that gap beyond
+the stop and the target before protection is active. No existing expected
+number, tolerance or waiver changed.
+
+Fresh Python 3.13.5 environments installed each exact published engine wheel
+with the candidate adapter wheel. All three passed `pip check`, plugin
+discovery, every installed package byte check and the full `scripts/verify.sh`
+gate:
+
+| Installed pair | Full gate | Acceptance manifest |
+| --- | --- | --- |
+| Engine 0.12.7 / adapter 0.12.6 | 1178 passed, 76.29 s; lint/format clean | [0.12.7 pair](acceptance/2026-12-25/pair-engine-0.12.7-adapter-0.12.6-py313.json) |
+| Engine 0.12.8 / adapter 0.12.6 | 1178 passed, 74.06 s; lint/format clean | [0.12.8 pair](acceptance/2026-12-25/pair-engine-0.12.8-adapter-0.12.6-py313.json) |
+| Engine 0.12.10 / adapter 0.12.6 | 1178 passed, 76.34 s; lint/format clean | [0.12.10 pair](acceptance/2026-12-25/pair-engine-0.12.10-adapter-0.12.6-py313.json) |
+
+The engine wheels match their PyPI hashes. The hosted pair matrix covers 0.12.7
+and 0.12.8; 0.12.10 was checked locally. The local candidate wheel has SHA-256
+`af8204ec2cebd67e9457643d95f0ca01e91a35fe7ce5f5679378e362053152e5`.
+
+A separate randomized comparison with `LiveEngine` on engine 0.12.8 used 400
+runs each for entries filled at once, a fixed bracket, a moved target and a
+trailing stop, all without activation delay. Final equity and trade count
+matched in all 1600 runs; the 0.12.5 source differed in 8. With delayed
+activation, 390 of 400 further runs matched and the paper runtime refused the
+other 10 with `invalid protective order`, so those are not compared. The script
+is not part of the suite; the regression cases above are the maintained guard.
+Hosted CI, local Python 3.11/3.12 execution, application adoption and
+publication are not claimed.
+
 ## Patch 0.12.5 candidate
 
 Prepared 2026-10-30 after the

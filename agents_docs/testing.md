@@ -37,8 +37,8 @@ workflow, sdist contents, version.
 Native Spot acceptance is documented in [spot_multi_order.md](spot_multi_order.md).
 `test_spot_multi_order.py` consumes all 16 independent engine fixtures and compares
 all 11 candle reports with paper, through the normal plugin loader.
-Adapter 0.12.5 tests the published engine 0.12.7 floor and latest 0.12.8 as exact
-installed wheel pairs. `test_engine_compatibility.py` executes the public level
+Adapter 0.12.6 tests the published engines 0.12.7 (the floor) and 0.12.8 as exact
+installed wheel pairs; the normal suite installs the newest engine in the range. `test_engine_compatibility.py` executes the public level
 graph and its volume-veto variant with independent fill/fee/cash assertions.
 The runtime-boundary test reads its named fixture: other JSON schemas in the
 engine's runtime directory describe value/state contracts, not account scenarios.
@@ -131,6 +131,9 @@ OCO resizing/cancellation, activation delays and signal-request invariance.
 inventory changes: the original working stop/OCO, account state, carried-entry
 protection and successful entry intent survive, while the refusal is persisted
 as a separate replacement rejection. Invalid strategy instructions still raise.
+`test_partial_entry_trailing_stop.py` covers entries filled in parts: a trailing
+stop above the average entry, a moved target below it, and a later part that
+itself gaps beyond the bracket. Expected trailing fills come from live paper.
 `test_daily_risk_rollover.py` compares actual adapter and LiveEngine account
 snapshots around UTC midnight, including losses, gains, fees and blocked
 re-entry. Adapter 0.12.3 requires engine 0.12.6 for this acceptance. Older

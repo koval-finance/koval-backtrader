@@ -6,6 +6,33 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.12.6] - 2026-12-25
+
+### Fixed
+
+- Compare the bracket with the price of the entry part that was just filled,
+  not with the average price of all parts. A trailing stop above the average
+  entry price no longer sells at the market reference, on a candle that never
+  reached the stop, when one more part of the entry is filled. A part below a
+  moved target likewise no longer takes profit because the average is above it.
+- Close a later part that itself fills beyond the stop or target at once, as a
+  first part already was. Previously the average could hide such a gap while
+  protection was not active yet.
+
+### Compatibility
+
+- Results change only for `ohlcv_realistic_v2` runs with an entry filled in
+  parts. The main case is a trailing stop. Without one, a result can change when
+  the target was moved, when protection activation is delayed, or when an
+  earlier part filled beyond the bracket and no volume was left to close it.
+  Entries filled at once, `ohlcv_fixed_v1`, `legacy_v1` and native Spot
+  Grid/DCA are unaffected.
+- Retain `koval-engine>=0.12.7,<0.13.0`. No runtime dependency, result field or
+  engine contract changes.
+- Archived runs, checkpoints and acceptance locks keep their original software
+  identity. See the [release guide](docs/release-0.12.6.md) for publication and
+  adoption.
+
 ## [0.12.5] - 2026-12-24
 
 ### Fixed
@@ -400,7 +427,8 @@ First public release. Extracted from a private monorepo with a clean history.
 - Releases publish to PyPI through Trusted Publishing (OIDC) with PEP 740
   attestations. No long-lived PyPI credential is used.
 
-[Unreleased]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.5...HEAD
+[Unreleased]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.6...HEAD
+[0.12.6]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.5...v0.12.6
 [0.12.5]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.4...v0.12.5
 [0.12.4]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.3...v0.12.4
 [0.12.3]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.2...v0.12.3
