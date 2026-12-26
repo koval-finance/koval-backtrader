@@ -17,6 +17,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -139,8 +140,20 @@ def _documented_sample_metrics(page: str) -> dict[str, float]:
     return {name: float(value) for name, value in (line.split() for line in output.splitlines())}
 
 
+@pytest.fixture
+def utc_host(monkeypatch):
+    """`legacy_v1` reads the host time zone, and the documented figures are for UTC."""
+    if not hasattr(time, "tzset"):
+        pytest.skip("host does not expose tzset")
+    with monkeypatch.context() as local:
+        local.setenv("TZ", "UTC")
+        time.tzset()
+        yield
+    time.tzset()
+
+
 @pytest.mark.parametrize("page", ["../README.md", "getting-started.md", "results.md"])
-def test_the_documented_quickstart_numbers_are_current(page):
+def test_the_documented_quickstart_numbers_are_current(page, utc_host):
     """Running the command proves it works, not that the figures below it are true."""
     graph = json.loads(example_path("graphs", "ema_cross_trend.json").read_text(encoding="utf-8"))
     spec = EngineRunSpec(

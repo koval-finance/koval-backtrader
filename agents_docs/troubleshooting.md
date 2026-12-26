@@ -3,6 +3,19 @@
 Dated failure memory. Newest first. Add an entry when a failure costs more
 than a few minutes to understand — the next reader is usually you.
 
+## 2026-12-26 — documented quickstart numbers pass locally and fail in CI
+
+**Symptom:** `test_the_documented_quickstart_numbers_are_current` passes on a
+computer in CET with 15 trades and fails in every CI job with 14.
+**Cause:** `BTStrategyAdapter._timestamp_ms` converts legacy candle times with
+the host time zone. `PreparedIndicators.at` finds a row by that time and accepts
+it once the history window is full, so from about bar 1000 the strategy reads
+another candle: one back in CET, five ahead in New York. CI runs in UTC.
+**Fix:** the documented numbers are the UTC ones and the test sets `TZ=UTC`.
+The conversion itself is unchanged, because
+[../docs/execution-model.md](../docs/execution-model.md) keeps it for replay.
+Check a changed simulation number under a second `TZ` before documenting it.
+
 ## 2026-12-26 — engine 0.12.13 records a Grid refusal instead of raising
 
 **Symptom:** with engine 0.12.13 only

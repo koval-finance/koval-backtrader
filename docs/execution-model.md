@@ -424,7 +424,10 @@ History defaults to the engine's `DEFAULT_HISTORY_BARS` (1000).
 
 V1/v2 events and fill timestamps use nearest-millisecond UTC conversion.
 Legacy event epochs retain the old host-timezone-sensitive conversion for
-replay. Identical inputs and software give deterministic results and run-local
+replay. The engine also looks up prepared indicators by that time, so outside
+UTC a legacy run longer than the history budget can
+[trade differently](troubleshooting.md#the-same-backtest-gives-different-trades-on-another-computer).
+Identical inputs and software give deterministic results and run-local
 IDs. Caller archives, warmup adequacy and strategy selection bias remain
 outside these structural checks.
 

@@ -61,21 +61,25 @@ koval backtest koval-examples/graphs/ema_cross_trend.json --data koval-examples/
 ```
 
 ```
-avg_loss                 -111.68355973795231
-avg_win                  206.03777801263243
-final_capital            11184.238643685978
+avg_loss                 -111.30727867988314
+avg_win                  204.6464062326714
+final_capital            10969.32757778207
 initial_capital          10000.0
 loss_count               6
-max_drawdown             1.8441447470238548
-profit_factor            2.767253011491583
-total_pnl                1184.2386436859779
-total_trades             15
-win_count                9
-win_rate                 60.0
+max_drawdown             2.8042923980132675
+profit_factor            2.451428857241573
+total_pnl                969.3275777820709
+total_trades             14
+win_count                8
+win_rate                 57.14285714285714
 ```
 
 This excerpt shows the numeric metrics. The full output also names the
 execution model and the fees it assumed.
+
+The default `legacy_v1` profile currently depends on the computer's time zone.
+The numbers above are for UTC, and another zone can give different trades. See
+[troubleshooting](https://github.com/koval-finance/koval-backtrader/blob/main/docs/troubleshooting.md#the-same-backtest-gives-different-trades-on-another-computer).
 
 [`tests/test_examples.py`](https://github.com/koval-finance/koval-backtrader/blob/main/tests/test_examples.py)
 executes those two commands verbatim on every CI run, so a quickstart that has

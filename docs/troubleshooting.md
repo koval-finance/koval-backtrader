@@ -30,6 +30,23 @@ python -c "from importlib import metadata; print([e.name for e in metadata.entry
 If `available:` lists an engine you did not expect, check
 `KOVAL_BACKTEST_ENGINE` in your shell — it overrides discovery entirely.
 
+## The same backtest gives different trades on another computer
+
+The default `legacy_v1` profile converts candle times with the computer's time
+zone. In a run longer than 1000 candles, the engine can then take prepared
+indicator values from the wrong candle: an earlier one east of UTC, and a later
+one west of UTC. The second case looks into the future, so do not trust those
+results.
+
+Only `legacy_v1` is affected, which includes runs without an
+`execution_model`. `ohlcv_fixed_v1` and `ohlcv_realistic_v2` always use UTC.
+
+Until this is fixed, either choose one of those profiles or run in UTC:
+
+```bash
+TZ=UTC koval backtest my-graph.json --data my-candles.csv --timeframe 1h
+```
+
 ## `ModuleNotFoundError: koval.adapters.backtrader`
 
 That path never existed in the published package. The import is
