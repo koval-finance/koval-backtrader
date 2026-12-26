@@ -7,7 +7,7 @@ and one fill-based shared target. Scheduled DCA is unsupported.
 
 ## Compatibility and release status
 
-Adapter 0.12.6 requires `koval-engine>=0.12.7,<0.13.0`, using the published
+Adapter 0.12.7 requires `koval-engine>=0.12.7,<0.13.0`, using the published
 `koval.engine.spot_multi_order` contract. Normal and release CI verify the exact
 engine 0.12.7, 0.12.8 and 0.12.13 wheels with the built adapter. Missing APIs fail closed.
 Local candidate acceptance is recorded in
@@ -162,7 +162,8 @@ passing it as `checkpoint`; a changed source digest or binding fails closed.
 
 `on_event` receives `SPOT_EXECUTION_RECORD` with integer candle milliseconds
 (or `None` when explicit replay has no candle), bar index, and a full checksummed
-`koval_spot_historical_journal_v1` record in `payload`. The callback must durably
+`koval_spot_historical_journal_v1` record in `payload`. The record belongs to the
+callback, which may keep it or change it. The callback must durably
 append and acknowledge synchronously when recovery is required. Each observation
 is journaled before reduction. Callback/transition failure latches the session;
 recover a fresh instance with the checkpoint and complete committed
@@ -191,10 +192,12 @@ acceptance. Released-wheel pair verification and consuming application adoption
 remain separate gates.
 
 Current scaling is a material limitation: full public reducer state and journal
-checkpoints grow with processed observations and fills. A quiet-session review
-measured roughly 0.57/1.75/6.67 seconds cumulatively for 40/80/160 candles on one
-development machine, even with a discarded journal sink. This is not a throughput
-guarantee. Compact returned journal headers avoid retaining all full snapshots,
-but state copies/checksums still make long histories expensive. Large datasets
-need an upstream bounded-state/replay contract and measured acceptance; adapters
-must not trim idempotence history or mutate engine internals to hide this cost.
+checkpoints grow with processed observations and fills. With engine 0.12.13, a
+Grid of 20 slots that fills an order in eight of ten candles took 4.3/19.9/57.8 CPU
+seconds for 160/500/1000 candles on one development machine, with a discarded
+journal sink. This is not a throughput guarantee. Earlier engines are much slower: with
+engine 0.12.7, a Grid of 8 slots took 34 seconds for 120 candles. Compact returned
+journal headers avoid retaining all full snapshots, but state copies/checksums
+still make long histories expensive. Large datasets need an upstream
+bounded-state/replay contract and measured acceptance; adapters must not trim
+idempotence history or mutate engine internals to hide this cost.

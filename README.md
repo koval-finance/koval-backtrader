@@ -20,7 +20,7 @@ No Backtrader object crosses back into your code.
 
 | | |
 |---|---|
-| Latest release | [0.12.6](https://github.com/koval-finance/koval-backtrader/releases/tag/v0.12.6), 2026-12-25 |
+| Latest release | [0.12.7](https://github.com/koval-finance/koval-backtrader/releases/tag/v0.12.7), 2026-12-26 |
 | Engine | `koval-engine>=0.12.7,<0.13.0` |
 | Python | 3.11, 3.12, 3.13 |
 | Scope | Offline historical simulation. No credentials, no venue connection, no live orders |
@@ -31,11 +31,11 @@ has the full notes.
 
 | Version | What changed |
 |---|---|
+| [0.12.7](https://github.com/koval-finance/koval-backtrader/blob/main/docs/release-0.12.7.md) | Long Spot Grid and DCA backtests take about half the time on engine 0.12.13; results are unchanged |
 | [0.12.6](https://github.com/koval-finance/koval-backtrader/blob/main/docs/release-0.12.6.md) | Each part of a split entry is checked against the bracket at its own fill price, so a trailing stop no longer sells before its price is reached |
 | [0.12.5](https://github.com/koval-finance/koval-backtrader/blob/main/docs/release-0.12.5.md) | Working protection survives a replacement that instrument filters refuse |
 | [0.12.4](https://github.com/koval-finance/koval-backtrader/releases/tag/v0.12.4) | Native historical Spot Grid/DCA and numeric graph values |
 | [0.12.3](https://github.com/koval-finance/koval-backtrader/releases/tag/v0.12.3) | Corrected opening-price protection priority and intrabar entry targets |
-| [0.12.2](https://github.com/koval-finance/koval-backtrader/releases/tag/v0.12.2) | Signal-driven position exits and optional take-profit on Binance Spot |
 
 Fixes to the simulation can change earlier results. To reproduce an old run,
 keep the exact engine and adapter versions it was made with.

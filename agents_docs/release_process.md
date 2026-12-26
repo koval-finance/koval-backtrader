@@ -19,7 +19,7 @@ constant, `check_protocol_version()` starts rejecting specs, and the correct
 response is a new release of this package with a widened range — not a
 loosened bound hoping for the best.
 
-Adapter 0.12.6 requires the engine 0.12.7 native Spot and numeric contracts,
+Adapter 0.12.7 requires the engine 0.12.7 native Spot and numeric contracts,
 including the earlier 0.12.6 chronology and midnight-risk corrections.
 Older engines are outside this release's dependency range; users
 reproducing old results retain their exact earlier engine and adapter pins.
@@ -40,7 +40,7 @@ release evidence.
 Native Grid/DCA uses the published engine 0.12.7 contract; follow the exact-wheel
 [Spot release prerequisites](spot_multi_order.md) before publishing the adapter.
 A local candidate and its passing acceptance do not establish publication.
-The [0.12.6 guide](../docs/release-0.12.6.md) is the latest example of a manual
+The [0.12.7 guide](../docs/release-0.12.7.md) is the latest example of a manual
 sequence and of the downstream software-identity migration rules.
 
 1. Update `[project].version`.
@@ -69,6 +69,26 @@ installed-pair job to pass against the exact built wheel and published engines.
 
 Publishing is irreversible: a filename on PyPI can never be reused, even after
 deletion. The gates run before the upload for that reason.
+
+## Final message to the owner
+
+An agent prepares a release but never runs its git steps. The final message of a
+release preparation therefore tells the owner what to do, as commands that can be
+pasted without editing: the real version, the exact files and the full commit
+message. Give them in this order, one block per step:
+
+1. Check that `main` has not moved and the tag is free.
+2. `git add` with every file of the release, then `git commit -s` with the message.
+3. `git push origin main`, then the command that waits for CI on that commit.
+   Say that the tag must wait until CI is green.
+4. `git tag -a vX.Y.Z` and the push of that one tag. Say that this step publishes
+   to PyPI and cannot be undone.
+5. The commands that watch the Release workflow and check PyPI.
+6. What is left after publication, and who does it.
+
+Before sending it, compare the file list with `git status` using
+`git add --dry-run`, and say what the owner must change if the release happens on
+another day. The release guide carries the same steps.
 
 ## Public page
 

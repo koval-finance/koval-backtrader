@@ -39,6 +39,10 @@ weight either way.
 - **Agents never commit.** No commits, pushes, tags, rebases, merges, or
   history rewrites. Prepare changes, run verification, suggest a commit
   message, stop. All git actions belong to a human.
+- **A prepared release ends with the owner's commands.** The final message lists
+  every command the owner runs to publish it, in order and ready to paste:
+  commit, push, tag and the checks between them. See
+  [the format](agents_docs/release_process.md#final-message-to-the-owner).
 - **The public page stays current.** Every release updates the README status
   and release table, `SECURITY.md`, the release guide, and the GitHub About
   text and topics, keeping their existing structure and tone. The checklist is

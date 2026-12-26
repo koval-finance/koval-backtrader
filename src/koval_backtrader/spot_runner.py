@@ -168,6 +168,7 @@ def run_spot(spec, on_event=None):
     records = []
 
     def append(record):
+        header = {key: value for key, value in record.items() if key != "state"}
         if on_event is not None:
             on_event(
                 {
@@ -176,10 +177,10 @@ def run_spot(spec, on_event=None):
                     "timestamp_ms": int(record["state"]["state"]["last_candle"][0])
                     if record["state"]["state"].get("last_candle")
                     else None,
-                    "payload": deepcopy(record),
+                    "payload": record,
                 }
             )
-        records.append({key: value for key, value in record.items() if key != "state"})
+        records.append(header)
 
     session = _new_session(config, spec.graph, append)
     if config.get("checkpoint") is not None:

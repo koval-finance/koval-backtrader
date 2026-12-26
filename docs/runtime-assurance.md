@@ -154,7 +154,7 @@ python -m build
 python scripts/check_dist.py --require-artifacts
 python scripts/verify_pair.py \
   --engine /path/to/koval_engine-0.12.8-py3-none-any.whl \
-  --plugin dist/koval_backtrader-0.12.6-py3-none-any.whl \
+  --plugin dist/koval_backtrader-0.12.7-py3-none-any.whl \
   --python /path/to/python3.11 \
   --output data_cache/pair-acceptance.json
 ```

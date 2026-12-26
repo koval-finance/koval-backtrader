@@ -1,5 +1,46 @@
 # Execution validation and release review
 
+## Patch 0.12.7 candidate
+
+Prepared 2026-12-26. Long native Spot Grid/DCA backtests were slow because every
+journal record was copied twice and the full report was built twice per candle.
+The [release guide](release-0.12.7.md) describes the change and the measured CPU
+time.
+
+Before the code changed, `tests/test_spot_session.py` froze one Grid and one DCA
+run of 120 candles as adapter 0.12.6 produced them: the number of records, the
+last journal hash, and hashes of all events, the report, the equity curve and the
+metrics without the software identity. The runs have costs, partial fills,
+eleven DCA baskets and an end-of-data liquidation. Engines 0.12.7 and 0.12.8 gave
+the same values; 0.12.13 has its own state format and its own values. All of them
+stayed equal after the change. The last journal hash of the 160, 500 and 1000
+candle Grid runs on engine 0.12.13 is also the same before and after.
+
+The CPU bound was observed failing on the 0.12.6 wheel: 44.8 seconds against 8.3
+for the paper session, 5.4 times, with a limit of 3.5. It is now about 2.4 times.
+The callback guards were checked by breaking copies of the source: reading the
+sequence or the header after the callback, sharing one state document between
+records, and valuing the account at another price each failed the matching test.
+
+Fresh environments installed each exact published engine wheel with the candidate
+adapter wheel. All four passed `pip check`, plugin discovery, every installed
+package byte check and the full `scripts/verify.sh` gate:
+
+| Installed pair | Python | Full gate | Acceptance manifest |
+| --- | --- | --- | --- |
+| Engine 0.12.7 / adapter 0.12.7 | 3.13.5 | 1190 passed, 1 skipped | [0.12.7 pair](acceptance/2026-12-26/pair-engine-0.12.7-adapter-0.12.7-py313.json) |
+| Engine 0.12.8 / adapter 0.12.7 | 3.13.5 | 1190 passed, 1 skipped | [0.12.8 pair](acceptance/2026-12-26/pair-engine-0.12.8-adapter-0.12.7-py313.json) |
+| Engine 0.12.13 / adapter 0.12.7 | 3.13.5 | 1196 passed | [0.12.13 pair](acceptance/2026-12-26/pair-engine-0.12.13-adapter-0.12.7-py313.json) |
+| Engine 0.12.13 / adapter 0.12.7 | 3.11.16 | 1192 passed, 4 skipped | [0.12.13 pair, Python 3.11](acceptance/2026-12-26/pair-engine-0.12.13-adapter-0.12.7-py311.json) |
+
+The skipped test on engines 0.12.7 and 0.12.8 is the CPU bound: their own state
+grows with the run. The four skips on Python 3.11 are time zone tests, because
+that interpreter does not provide `tzset`. No tests failed.
+
+The local candidate wheel has SHA-256
+`51bb49fb0d3ee0d627a080f155d8d9bfdb5133e37365c92ff8320e8c06cb94f9`. Hosted CI, local
+Python 3.12 execution, application adoption and publication are not claimed.
+
 ## Patch 0.12.6 candidate
 
 Prepared 2026-12-25. An entry filled in parts was compared with its bracket at

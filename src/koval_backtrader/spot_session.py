@@ -66,14 +66,16 @@ class HistoricalSpotSession(SpotCandleExecution):
             "kind": kind,
             "state": export_spot_state(candidate),
         }
-        record["sha256"] = spot_content_hash(record)
+        sequence, digest = record["sequence"], spot_content_hash(record)
+        record["sha256"] = digest
+        # The exported state is a new document, so the sink may keep or change the record.
         try:
-            self._sink(deepcopy(record))
+            self._sink(record)
         except Exception:
             self._failed = True
             raise
-        candidate.journal_sequence = record["sequence"]
-        candidate.journal_sha256 = record["sha256"]
+        candidate.journal_sequence = sequence
+        candidate.journal_sha256 = digest
         self._state, self._fresh = candidate, False
 
     def _observe(self, kind, payload, *, observation_id=None, timestamp_ms=None):

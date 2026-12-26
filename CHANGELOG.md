@@ -6,8 +6,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.12.7] - 2026-12-26
+
+### Changed
+
+- Run long native Spot Grid/DCA backtests faster: about half the CPU time on
+  engine 0.12.13 (1000 candles with 20 Grid slots: 124 to 58 seconds) and about a
+  third less on engine 0.12.7. Journal records are no longer copied twice, and the
+  full adapter report is built once at the end instead of twice for every candle.
+
 ### Compatibility
 
+- Results, events and journal records are unchanged; only the software identity
+  differs. Checkpoints and archived runs keep their original identity, and a
+  checkpoint from another adapter version is refused as before. See the
+  [release guide](docs/release-0.12.7.md).
+- Retain `koval-engine>=0.12.7,<0.13.0`. No runtime dependency, result field or
+  engine contract changes.
 - Verify the installed engine 0.12.13 pair in normal and release CI, next to
   0.12.7 and 0.12.8. From that engine, a Spot Grid start that cannot be followed
   is a recorded refusal in the result instead of an error. Adapter behavior is
@@ -434,7 +449,8 @@ First public release. Extracted from a private monorepo with a clean history.
 - Releases publish to PyPI through Trusted Publishing (OIDC) with PEP 740
   attestations. No long-lived PyPI credential is used.
 
-[Unreleased]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.6...HEAD
+[Unreleased]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.7...HEAD
+[0.12.7]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.6...v0.12.7
 [0.12.6]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.5...v0.12.6
 [0.12.5]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.4...v0.12.5
 [0.12.4]: https://github.com/koval-finance/koval-backtrader/compare/v0.12.3...v0.12.4

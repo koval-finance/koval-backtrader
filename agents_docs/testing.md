@@ -37,6 +37,8 @@ workflow, sdist contents, version.
 Native Spot acceptance is documented in [spot_multi_order.md](spot_multi_order.md).
 `test_spot_multi_order.py` consumes every independent engine fixture and compares
 every candle report with paper, through the normal plugin loader.
+`test_spot_session.py` freezes long Grid/DCA runs byte for byte, proves that an
+`on_event` callback cannot change the journal, and bounds the CPU cost.
 CI tests the published engines 0.12.7 (the floor), 0.12.8 and 0.12.13 as exact
 installed wheel pairs; the normal suite installs the newest engine in the range. `test_engine_compatibility.py` executes the public level
 graph and its volume-veto variant with independent fill/fee/cash assertions.

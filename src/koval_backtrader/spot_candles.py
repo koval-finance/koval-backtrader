@@ -5,6 +5,7 @@ from decimal import Decimal
 
 import numpy as np
 from koval.engine.history_window import DEFAULT_HISTORY_BARS
+from koval.engine.spot_multi_order import spot_execution_report
 from koval.engine.timeframe_utils import timeframe_to_minutes
 
 from koval_backtrader.spot_matching import (
@@ -221,7 +222,7 @@ class SpotCandleExecution:
         )
         strategy.position_size = float(self._state.account.net_base)
         strategy.position_direction = "long" if strategy.position_size else None
-        strategy.spot_runtime = self.report(mark=close)
+        strategy.spot_runtime = spot_execution_report(self._state, mark=close)
         strategy.on_bar()
         request = strategy.get_spot_recipe_request()
         self._observe(
@@ -245,7 +246,7 @@ class SpotCandleExecution:
         self._drain()
         candidate = self._state.model_copy(deep=True)
         candidate.graph_state = strategy.export_graph_state()
-        report = self.report(mark=close)
+        report = spot_execution_report(self._state, mark=close)
         if report["net_equity"] is not None:
             equity = Decimal(report["net_equity"])
             candidate.peak_equity = max(candidate.peak_equity, equity)
